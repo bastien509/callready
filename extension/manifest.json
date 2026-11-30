@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "CallReady: call center interview practice",
+  "short_name": "CallReady",
+  "version": "1.0.0",
+  "description": "Practice a call center interview and mock call in Chrome's side panel. Gemini Nano on your device first, via Firebase AI Logic.",
+  "permissions": ["sidePanel", "contextMenus", "storage"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open CallReady", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; frame-src https://petiht.com" }
+}

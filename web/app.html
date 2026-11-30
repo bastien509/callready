@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CallReady · Practice your call center interview</title>
+  <meta name="description" content="Practice a call center job interview and a mock customer call with AI that runs on your own device first. Free and private.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/app.css?v=1">
+  <script src="assets/theme.js?v=1"></script>
+</head>
+<body class="app">
+  <header class="top">
+    <a class="brand" href="./" aria-label="CallReady home">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span>Call<b>Ready</b></span>
+    </a>
+    <div class="top-status" aria-live="polite">
+      <span class="pill" id="pill-nano" title="Gemini Nano on this device"><i class="dot"></i><span>Checking device…</span></span>
+      <span class="pill" id="pill-net"><i class="dot"></i><span>Online</span></span>
+    </div>
+    <button class="icon-btn" type="button" id="theme-btn" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+    </button>
+  </header>
+
+  <div class="layout">
+    <main class="stage" id="main">
+
+      <!-- Setup -->
+      <section class="card setup" id="screen-setup">
+        <div class="setup-head">
+          <p class="eyebrow">Interview practice</p>
+          <h1>Get ready for your call center interview</h1>
+          <p class="sub">A recruiter asks you real questions, then plays an upset customer in a mock call. You get a scored review at the end. The AI runs on your own computer first.</p>
+        </div>
+
+        <div class="field">
+          <span class="label">The job</span>
+          <div class="roles" id="roles" role="radiogroup" aria-label="Job"></div>
+        </div>
+
+        <div class="grid2">
+          <label class="field">
+            <span class="label">Where you live</span>
+            <select id="country"></select>
+          </label>
+          <div class="field">
+            <span class="label">Interview language</span>
+            <div class="seg" role="radiogroup" aria-label="Interview language">
+              <button type="button" role="radio" data-lang="en" aria-checked="true">English</button>
+              <button type="button" role="radio" data-lang="es" aria-checked="false">Español</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">Where the AI runs</span>
+          <div class="seg seg-3" role="radiogroup" aria-label="Where the AI runs" id="policy">
+            <button type="button" role="radio" data-policy="device" aria-checked="false"><b>This device only</b><small>Private. Works offline.</small></button>
+            <button type="button" role="radio" data-policy="smart" aria-checked="true"><b>Smart</b><small>Device first, cloud if needed.</small></button>
+            <button type="button" role="radio" data-policy="cloud" aria-checked="false"><b>Cloud</b><small>Gemini in the cloud.</small></button>
+          </div>
+        </div>
+
+        <div class="nano-card" id="nano-card">
+          <div class="nano-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div>
+          <div class="nano-txt">
+            <b id="nano-title">Checking for Gemini Nano…</b>
+            <span id="nano-sub">CallReady uses Chrome's built-in Gemini Nano through Firebase AI Logic.</span>
+            <div class="progress" id="nano-progress" hidden><i></i></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="nano-btn" hidden>Download</button>
+        </div>
+
+        <details class="job-post">
+          <summary>Practicing for a specific job post? <span>Optional</span></summary>
+          <textarea id="job" rows="3" maxlength="1500" placeholder="Paste the job post: “Bilingual Customer Service Representative, Santo Domingo. Night shift, B2 English…”"></textarea>
+        </details>
+
+        <div class="setup-foot">
+          <label class="switch"><input type="checkbox" id="tts"><span></span>Read the interviewer aloud</label>
+          <button class="btn btn-red btn-lg" type="button" id="start">Start the interview</button>
+        </div>
+        <p class="form-msg" id="setup-msg" role="alert"></p>
+      </section>
+
+      <!-- Interview -->
+      <section class="card interview" id="screen-interview" hidden>
+        <div class="iv-head">
+          <div>
+            <p class="eyebrow" id="iv-role">Bilingual customer service</p>
+            <ol class="stages" id="stages" aria-label="Interview steps">
+              <li data-s="hr">Questions</li><li data-s="call">Mock call</li><li data-s="done">Review</li>
+            </ol>
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" id="end">End and review</button>
+        </div>
+        <div class="thread" id="thread" aria-live="polite"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <textarea id="answer" rows="2" maxlength="1200" placeholder="Type your answer like you would say it…" aria-label="Your answer"></textarea>
+          <div class="composer-acts">
+            <button class="icon-btn mic" type="button" id="mic" hidden aria-label="Answer by voice (on-device speech)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            </button>
+            <button class="btn btn-red" type="submit" id="send">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Review -->
+      <section class="card review" id="screen-review" hidden>
+        <p class="eyebrow">Your review</p>
+        <h2>How did it go?</h2>
+        <p class="sub">Choose where your review is made. Both use the same interview; the cloud one is longer and more detailed.</p>
+        <div class="review-pick">
+          <button type="button" class="pick" id="quick-btn">
+            <span class="tag tag-dev">On this device</span>
+            <b>Quick review</b>
+            <span>Gemini Nano scores you on 5 skills. Free, private, works offline.</span>
+          </button>
+          <button type="button" class="pick" id="deep-btn">
+            <span class="tag tag-cloud">Cloud</span>
+            <b>Deep review</b>
+            <span>A larger Gemini model adds your best moment, a rewrite of your weakest answer and next steps. Asks first.</span>
+          </button>
+        </div>
+        <div id="review-out"></div>
+        <div class="review-foot">
+          <button class="btn btn-ghost" type="button" id="again">Practice again</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hybrid inspector -->
+    <aside class="inspector" id="inspector" aria-label="Hybrid inspector">
+      <div class="insp-head">
+        <div>
+          <p class="eyebrow">Live</p>
+          <h2>Hybrid inspector</h2>
+        </div>
+        <button class="icon-btn insp-close" type="button" id="insp-close" aria-label="Close inspector">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <p class="insp-sub">Every AI call, where it really ran, and what left your computer.</p>
+      <div class="split" id="split" aria-hidden="true"><i class="s-dev"></i><i class="s-cloud"></i></div>
+      <div class="stats">
+        <div class="stat"><span>On device</span><b id="st-dev">0</b><small id="st-devms">calls</small></div>
+        <div class="stat"><span>Cloud</span><b id="st-cloud">0</b><small id="st-cloudms">calls</small></div>
+        <div class="stat"><span>Sent to cloud</span><b id="st-sent">0 B</b><small>text only</small></div>
+      </div>
+      <ol class="events" id="events"><li class="ev-empty">Start the interview. Each call appears here.</li></ol>
+      <details class="fb" open>
+        <summary>Firebase in this app</summary>
+        <ul>
+          <li><b>AI Logic</b> hybrid inference: Gemini Nano in Chrome, Gemini in the cloud.</li>
+          <li><b>App Check</b> (reCAPTCHA Enterprise) is enforced on every cloud call.</li>
+          <li><b>Remote Config</b> <span id="rc-src">defaults</span>: <span id="rc-vals"></span></li>
+        </ul>
+      </details>
+    </aside>
+  </div>
+
+  <button class="insp-fab" type="button" id="insp-fab" aria-controls="inspector">
+    <i class="dot"></i>Inspector <b id="fab-n">0</b>
+  </button>
+
+  <!-- Consent before the deep review -->
+  <dialog class="dlg" id="consent">
+    <form method="dialog">
+      <h2>Send your answers to the cloud?</h2>
+      <p>The deep review needs a larger model. Only the interview text below is sent, through Firebase AI Logic with App Check. Names, emails, phone and ID numbers were removed on your device.</p>
+      <div class="consent-meta"><span id="c-removed">0 items removed</span><span id="c-bytes">0 KB</span></div>
+      <pre class="payload" id="c-payload"></pre>
+      <div class="dlg-acts">
+        <button class="btn btn-ghost" value="device">Review on this device instead</button>
+        <button class="btn btn-red" value="cloud">Send and review</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/callready.js?v=3"></script>
+</body>
+</html>

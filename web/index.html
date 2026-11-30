@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CallReady · Practice your call center interview with on-device AI</title>
+  <meta name="description" content="Practice a call center job interview and a mock customer call. Gemini Nano runs on your own computer first, Gemini in the cloud only when needed. Free, for the Dominican Republic and the Caribbean.">
+  <meta property="og:title" content="CallReady · Practice your call center interview">
+  <meta property="og:description" content="A recruiter, a mock customer call and a scored review. On-device AI first, with Firebase AI Logic.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1319" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/app.css?v=1">
+  <link rel="stylesheet" href="assets/land.css?v=1">
+  <script src="assets/theme.js?v=1"></script>
+</head>
+<body class="land">
+  <header class="top">
+    <a class="brand" href="./" aria-label="CallReady home"><img src="assets/logo.svg" alt="" width="30" height="30"><span>Call<b>Ready</b></span></a>
+    <nav class="land-nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#hybrid">Hybrid AI</a>
+      <a href="#extension">Extension</a>
+    </nav>
+    <a class="btn btn-red btn-sm" href="app.html">Start practicing</a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-txt">
+        <p class="eyebrow">For call center jobs in the Dominican Republic and the Caribbean</p>
+        <h1>Practice the interview.<br>Nail the mock call.</h1>
+        <p class="lead">A recruiter asks you real questions, then becomes an upset customer on the line. You answer, get coached, and leave with a scored review. The AI runs on your own computer first, so you can practice as many times as you want, for free, in private.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red btn-lg" href="app.html">Start a practice interview</a>
+          <a class="btn btn-ghost btn-lg" href="#hybrid">See how the AI runs</a>
+        </div>
+        <ul class="hero-points">
+          <li>English or Spanish</li><li>No account</li><li>Works offline with Gemini Nano</li>
+        </ul>
+      </div>
+      <div class="hero-demo" aria-hidden="true">
+        <div class="demo-card">
+          <div class="demo-top"><b>Mock call</b><span class="src device">On this device · 1.4 s</span></div>
+          <div class="msg ai call"><div class="who">Customer</div><div class="bubble">My bill went up forty dollars this month. I want it fixed today or I'm cancelling.</div></div>
+          <div class="msg me"><div class="bubble">I understand, and I'm sorry about the surprise. Let me check your account right now so we can fix it together.</div>
+            <div class="chips"><span class="chip good">26 words</span><span class="chip good">0 fillers</span><span class="chip good">Empathy phrase</span></div></div>
+        </div>
+        <div class="demo-insp">
+          <div class="split"><i class="s-dev" style="width:86%"></i><i class="s-cloud" style="width:14%"></i></div>
+          <div class="demo-row"><span class="ev-mode">PREFER_ON_DEVICE</span><span class="src device">ON DEVICE</span><span>0 B sent</span></div>
+          <div class="demo-row"><span class="ev-mode">ONLY_IN_CLOUD</span><span class="src cloud">CLOUD</span><span>3.1 KB, with your yes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap why">
+        <div>
+          <h2>The job is there. The interview is the wall.</h2>
+          <p>Call centers are one of the main first jobs for young people in Santo Domingo, Santiago, Punta Cana and across the Caribbean. Many applicants are ready for the work but freeze in the English interview or the mock call, and practicing with a real person is hard to find or costs money.</p>
+        </div>
+        <div>
+          <h2>Practice that stays yours.</h2>
+          <p>Nervous answers, accents and mistakes are personal. With Gemini Nano on your computer, your practice never leaves it. The cloud only helps when your device cannot, and the big review asks you first and shows exactly what it sends.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap steps" id="how">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, about ten minutes</h2>
+      <ol>
+        <li><b>Pick the job</b><span>Customer service, tech support, sales, or hotel and travel reservations. Paste a real job post if you have one.</span></li>
+        <li><b>Do the interview and the mock call</b><span>Ms. Reyes asks questions, then plays a real customer. Each answer gets instant checks: length, filler words, empathy phrases. Tap "Coach this answer" for a tip.</span></li>
+        <li><b>Get your review</b><span>Five skills scored from 1 to 5, with quotes from your own answers that the app checks word for word. Quick on your device, or deep in the cloud.</span></li>
+      </ol>
+    </section>
+
+    <section class="wrap hybrid" id="hybrid">
+      <p class="eyebrow">Built on Firebase AI Logic</p>
+      <h2>One app, two models, and you can see every decision</h2>
+      <p class="lead">CallReady uses the Firebase AI Logic hybrid SDK. The same prompt runs on Gemini Nano inside Chrome or on Gemini in the cloud. A router picks the mode for every call, and the Hybrid inspector shows where it really ran.</p>
+      <div class="flow" role="img" aria-label="Your answer goes to the router. The router sends practice turns to Gemini Nano on your device, falls back to Gemini in the cloud when there is no Nano, and sends the deep review to the cloud only after you agree.">
+        <div class="node"><b>Your answer</b><span>typed or spoken on-device</span></div>
+        <div class="arrow">→</div>
+        <div class="node router"><b>Router</b><span>policy · online · Nano status · Remote Config</span></div>
+        <div class="arrow">→</div>
+        <div class="branches">
+          <div class="node dev"><b>Gemini Nano, on this device</b><span><code>PREFER_ON_DEVICE</code> / <code>ONLY_ON_DEVICE</code> · free · private · offline</span></div>
+          <div class="node cloud"><b>Gemini in the cloud</b><span>automatic fallback when there is no Nano · deep review with your yes · App Check</span></div>
+        </div>
+      </div>
+      <div class="cards3">
+        <div class="mini"><b>Hybrid inspector</b><span>Every call: requested mode, real <code>inferenceSource</code>, time to first word, bytes sent.</span></div>
+        <div class="mini"><b>Three modes you control</b><span>This device only, Smart (device first) or Cloud. Turn Wi-Fi off and Smart keeps going on Nano.</span></div>
+        <div class="mini"><b>Remote Config + App Check</b><span>Models, turn count and an on-device kill switch change live. Every cloud call carries an App Check token.</span></div>
+      </div>
+    </section>
+
+    <section class="band" id="extension">
+      <div class="wrap ext">
+        <div>
+          <p class="eyebrow">Chrome extension</p>
+          <h2>Practice for the job you are looking at</h2>
+          <p>Select a job post on any site, right-click and choose <b>Practice this job with CallReady</b>. The side panel opens your interview for that exact post.</p>
+          <a class="btn btn-ghost" href="download/callready-extension.zip">Download the extension (.zip)</a>
+          <p class="small">Unzip it, open <code>chrome://extensions</code>, turn on Developer mode, choose Load unpacked and pick the folder.</p>
+        </div>
+        <div class="ext-shot" aria-hidden="true">
+          <div class="ext-page"><i></i><i></i><i class="hl"></i><i></i></div>
+          <div class="ext-panel"><b>CallReady</b><span class="src device">On this device</span><div class="bubble">Tell me about yourself and why you want this night-shift role.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap final">
+      <h2>Your next interview can feel like your tenth.</h2>
+      <a class="btn btn-red btn-lg" href="app.html">Start practicing, it's free</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>CallReady · built for <b>#BuildHybridAI 2026</b> with Firebase AI Logic</span>
+      <span><a href="https://github.com/bastien509/callready">Source code (Apache-2.0)</a> · <a href="https://petiht.com">petiht.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>

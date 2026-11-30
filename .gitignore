@@ -1,0 +1,16 @@
+node_modules/
+client/node_modules/
+*.log
+.DS_Store
+video/raw/
+video/out/*.mp4
+video/audio/
+video/voice/
+video/stills/
+__pycache__/
+video/px/
+video/chk/
+video/chk2/
+video/raw_log.txt
+video/out/render.log
+video/shots/

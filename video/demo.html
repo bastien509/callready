@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0b1b3a; --muted:#5b6785; --blue:#002d62; --blue2:#1557b0; --red:#ce1126; --yellow:#f5c518; --green:#12805c; --line:#e2e7f1; --soft:#eef2f9; --bg:#f4f6fb; }
+* { box-sizing:border-box; margin:0; }
+html,body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); font-family:'Plus Jakarta Sans',sans-serif; color:var(--ink); }
+.scene { position:absolute; inset:0; opacity:0; visibility:hidden; }
+.kicker { font-weight:800; font-size:24px; letter-spacing:.14em; text-transform:uppercase; color:var(--red); }
+.title { font-weight:800; font-size:84px; line-height:1.02; letter-spacing:-.035em; }
+.title em { font-style:normal; color:var(--red); }
+.sub { font-size:32px; color:var(--muted); font-weight:600; line-height:1.35; }
+.card { position:absolute; background:#fff; border:1.5px solid var(--line); border-radius:30px; box-shadow:0 30px 80px rgba(11,27,58,.12); }
+.frame { position:absolute; background:#fff; border-radius:22px; overflow:hidden; box-shadow:0 40px 100px rgba(11,27,58,.22); border:1.5px solid var(--line); }
+.frame .bar { height:44px; background:#eef1f7; display:flex; align-items:center; gap:9px; padding:0 18px; }
+.frame .bar i { width:13px; height:13px; border-radius:50%; background:#d7dce8; display:block; }
+.frame .bar .url { margin-left:16px; flex:1; height:28px; border-radius:14px; background:#fff; display:flex; align-items:center; padding:0 14px; font-weight:700; font-size:16px; color:#56627d; }
+.frame video, .frame img { display:block; width:100%; }
+.tag { position:absolute; display:inline-flex; align-items:center; gap:10px; padding:11px 20px; border-radius:999px; font-weight:800; font-size:22px; background:#fff; border:2px solid var(--line); box-shadow:0 14px 34px rgba(11,27,58,.14); white-space:nowrap; }
+.tag.dev { border-color:var(--blue2); color:var(--blue2); }
+.tag.cloud { border-color:var(--red); color:var(--red); }
+.ring { position:absolute; border:5px solid var(--yellow); border-radius:18px; box-shadow:0 0 0 9999px rgba(11,27,58,.0); }
+.callout { position:absolute; padding:16px 24px; border-radius:20px; background:#fff; border:2.5px solid var(--blue2); font-weight:800; font-size:28px; box-shadow:0 20px 44px rgba(11,27,58,.18); white-space:nowrap; }
+.callout small { display:block; font-size:20px; color:var(--muted); font-weight:700; }
+.callout.red { border-color:var(--red); }
+.honest { position:absolute; left:120px; top:70px; font-weight:800; font-size:20px; color:var(--muted); background:#fff; border:1.5px solid var(--line); padding:8px 16px; border-radius:12px; }
+.code { position:absolute; background:#0d1626; color:#e6ecf7; border-radius:24px; padding:30px 34px; font-family:'JetBrains Mono',monospace; font-size:22px; line-height:1.6; box-shadow:0 30px 70px rgba(11,27,58,.3); white-space:pre; }
+.code .k { color:#f5c518; } .code .s { color:#8fd3a8; } .code .c { color:#7f8aa3; }
+.file { font-family:'Plus Jakarta Sans'; font-weight:800; font-size:16px; letter-spacing:.08em; text-transform:uppercase; color:#8f9bb5; margin-bottom:12px; }
+.bubble { position:absolute; max-width:760px; padding:22px 28px; border-radius:26px; font-size:30px; font-weight:600; line-height:1.35; box-shadow:0 20px 50px rgba(11,27,58,.12); }
+.bubble.ai { background:#fff; border:1.5px solid var(--line); border-top-left-radius:8px; }
+.bubble.call { background:#fde8eb; }
+.bubble.me { background:var(--blue); color:#fff; border-top-right-radius:8px; }
+.tile { position:absolute; width:500px; padding:34px; background:#fff; border:1.5px solid var(--line); border-radius:28px; box-shadow:0 24px 60px rgba(11,27,58,.12); }
+.tile b { display:block; font-size:34px; font-weight:800; margin:14px 0 8px; }
+.tile span { font-size:24px; color:var(--muted); font-weight:600; line-height:1.35; }
+.tile .ico { width:64px; height:64px; border-radius:18px; display:grid; place-items:center; font-size:34px; font-weight:800; color:#fff; }
+#cap { position:absolute; left:50%; bottom:74px; transform:translateX(-50%); max-width:1500px; text-align:center; font-weight:700; font-size:31px; line-height:1.3; color:#fff; background:rgba(11,27,58,.84); padding:12px 26px; border-radius:16px; opacity:0; }
+#chapters { position:absolute; left:120px; right:120px; bottom:28px; display:flex; gap:14px; opacity:0; }
+#chapters .ch { flex:1; }
+#chapters .tr { height:6px; border-radius:6px; background:rgba(11,27,58,.12); overflow:hidden; }
+#chapters .tr i { display:block; height:100%; width:0; background:var(--red); }
+#chapters span { display:block; font-weight:800; font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:7px; }
+#fade { position:absolute; inset:0; background:#0b1b3a; opacity:0; }
+</style></head>
+<body>
+
+<!-- S1 hook -->
+<section class="scene" id="s1">
+  <div style="position:absolute;left:150px;top:200px;width:900px">
+    <div class="kicker" id="s1k">Santo Domingo · hiring week</div>
+    <div class="title" id="s1t" style="margin-top:22px">The job is there.<br><em>The interview</em> is the wall.</div>
+    <div class="sub" id="s1s" style="margin-top:26px;width:820px">Call centers are a first job for young people across the Dominican Republic and the Caribbean.</div>
+  </div>
+  <div class="card" id="maria" style="left:1150px;top:230px;width:600px;padding:36px">
+    <div style="display:flex;align-items:center;gap:22px">
+      <div style="width:110px;height:110px;border-radius:50%;background:#fde8eb;display:grid;place-items:center;font-size:52px;font-weight:800;color:var(--red)">M</div>
+      <div><div style="font-size:40px;font-weight:800">María, 21</div><div style="font-size:26px;color:var(--muted);font-weight:600">Santo Domingo · good English</div></div>
+    </div>
+    <div style="margin-top:30px;display:grid;gap:14px">
+      <div class="step" id="m1" style="font-size:26px;font-weight:700;padding:16px 20px;border-radius:16px;background:var(--soft)">✓ Application sent</div>
+      <div class="step" id="m2" style="font-size:26px;font-weight:700;padding:16px 20px;border-radius:16px;background:var(--soft)">✓ English test passed</div>
+      <div class="step" id="m3" style="font-size:26px;font-weight:700;padding:16px 20px;border-radius:16px;background:#fde8eb;color:var(--red)">✕ Interview + mock call: froze</div>
+    </div>
+  </div>
+</section>
+
+<!-- S2 why -->
+<section class="scene" id="s2">
+  <div style="position:absolute;left:150px;top:130px">
+    <div class="kicker" id="s2k">Why practice is hard</div>
+  </div>
+  <div class="tile" id="w1" style="left:150px;top:230px;width:760px"><div class="ico" style="background:var(--blue2)">1</div><b>A real practice partner</b><span>Hard to find, often paid, and it only happens once.</span></div>
+  <div class="tile" id="w2" style="left:1010px;top:230px;width:760px"><div class="ico" style="background:var(--red)">2</div><b>A cloud chatbot</b><span>Your nervous answers leave your computer, every single time.</span></div>
+  <div id="logo" style="position:absolute;left:0;right:0;top:600px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:26px">
+      <svg width="120" height="120" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#002D62"/><path d="M18 30a14 14 0 0 1 28 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="13" y="29" width="9" height="15" rx="4.5" fill="#fff"/><rect x="42" y="29" width="9" height="15" rx="4.5" fill="#fff"/><path d="M46.5 44c0 5-4 8-10 8h-3" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="52" r="3.5" fill="#CE1126"/></svg>
+      <span style="font-size:120px;font-weight:800;letter-spacing:-.04em">Call<span style="color:var(--red)">Ready</span></span>
+    </div>
+    <div class="sub" id="logosub" style="margin-top:12px">Practice the interview. Nail the mock call. On your own device first.</div>
+  </div>
+</section>
+
+<!-- S3 setup + first answers (real footage, cloud-recorded) -->
+<section class="scene" id="s3">
+  <div class="frame" id="f3" style="left:160px;top:60px;width:1600px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">petiht.com/ensayo/app.html</div></div>
+    <div style="height:900px;overflow:hidden;position:relative"><video id="v3" src="px/flow.mp4" muted preload="auto" style="position:absolute;width:2400px;left:-400px;top:-20px"></video></div>
+  </div>
+  <div class="callout" id="c3a" style="left:1380px;top:180px">4 job tracks<small>service · support · sales · hotels</small></div>
+  <div class="callout" id="c3b" style="left:1390px;top:560px">Instant checks, in code<small>words · fillers · empathy</small></div>
+</section>
+
+<!-- S4 on-device (real screenshots from Chrome with Gemini Nano) -->
+<section class="scene" id="s4">
+  <div class="frame" id="f4a" style="left:160px;top:110px;width:1600px"><div class="bar"><i></i><i></i><i></i><div class="url">petiht.com/ensayo/app.html · Chrome 157 · Gemini Nano</div></div><img src="shots/dev_setup.jpg"></div>
+  <div class="frame" id="f4b" style="left:160px;top:110px;width:1600px"><div class="bar"><i></i><i></i><i></i><div class="url">petiht.com/ensayo/app.html · Chrome 157 · Gemini Nano</div></div><img src="shots/dev_call.jpg"></div>
+  <div class="ring" id="r4a" style="left:462px;top:704px;width:648px;height:150px"></div>
+  <div class="ring" id="r4b" style="left:1158px;top:346px;width:300px;height:86px"></div>
+  <div class="callout" id="c4" style="left:1150px;top:850px">ONLY_ON_DEVICE · 0 B sent<small>inferenceSource = on device, every call</small></div>
+  <div class="honest" id="h4">Real screenshots · CPU-only laptop</div>
+</section>
+
+<!-- S5 mock call (real footage) -->
+<section class="scene" id="s5">
+  <div class="frame" id="f5" style="left:160px;top:60px;width:1600px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">petiht.com/ensayo/app.html</div></div>
+    <div style="height:900px;overflow:hidden;position:relative"><video id="v5" src="px/flow.mp4" muted preload="auto" style="position:absolute;width:2400px;left:-400px;top:-20px"></video></div>
+  </div>
+  <div class="callout red" id="c5" style="left:1250px;top:140px">The recruiter becomes Linda<small>a customer whose bill went up $40</small></div>
+</section>
+
+<!-- S6 fallback: inspector footage + code -->
+<section class="scene" id="s6">
+  <div class="frame" id="f6" style="left:110px;top:80px;width:1180px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">Chrome without Gemini Nano</div></div>
+    <div style="height:820px;overflow:hidden;position:relative"><video id="v6" src="px/flow.mp4" muted preload="auto" style="position:absolute;width:2400px;left:-1270px;top:-60px"></video></div>
+  </div>
+  <div class="code" id="code6" style="left:1210px;top:260px;width:640px;font-size:19px"><div class="file">client/src/engine.js</div><span class="c">// one model per job, explicit mode</span>
+<span class="k">getGenerativeModel</span>(ai, {
+  mode: InferenceMode.<span class="k">PREFER_ON_DEVICE</span>,
+  inCloudParams: { model: <span class="s">'gemini-3.5-flash-lite'</span> },
+  onDeviceParams: { createOptions, promptOptions },
+});
+<span class="c">// where did it really run?</span>
+res.response.<span class="k">inferenceSource</span></div>
+  <div class="tag cloud" id="t6" style="left:1250px;top:150px">SDK fell back → Gemini in the cloud · App Check ✓</div>
+</section>
+
+<!-- S7 consent + deep review (real footage) -->
+<section class="scene" id="s7">
+  <div class="frame" id="f7" style="left:160px;top:60px;width:1600px">
+    <div class="bar"><i></i><i></i><i></i><div class="url">petiht.com/ensayo/app.html</div></div>
+    <div style="height:900px;overflow:hidden;position:relative"><video id="v7" src="px/flow.mp4" muted preload="auto" style="position:absolute;width:2400px;left:-400px;top:-20px"></video></div>
+  </div>
+  <div class="callout" id="c7a" style="left:1300px;top:170px">You see exactly what is sent<small>names, emails, phones removed on device</small></div>
+  <div class="callout" id="c7b" style="left:1300px;top:600px">Every quote checked<small>word for word against her answers</small></div>
+</section>
+
+<!-- S8 Firebase + end -->
+<section class="scene" id="s8">
+  <div style="position:absolute;left:150px;top:110px"><div class="kicker" id="s8k">Built with Firebase</div></div>
+  <div class="tile" id="b1" style="left:150px;top:190px"><div class="ico" style="background:var(--blue2)">AI</div><b>Firebase AI Logic</b><span>Hybrid inference: Gemini Nano in Chrome, Gemini in the cloud, one prompt.</span></div>
+  <div class="tile" id="b2" style="left:710px;top:190px"><div class="ico" style="background:var(--red)">✓</div><b>App Check</b><span>reCAPTCHA Enterprise, enforced on every cloud call.</span></div>
+  <div class="tile" id="b3" style="left:1270px;top:190px"><div class="ico" style="background:var(--green)">⇄</div><b>Remote Config</b><span>Models, turns and an on-device kill switch, live.</span></div>
+  <div class="tile" id="b4" style="left:430px;top:500px;width:1060px;display:flex;gap:30px;align-items:center"><div class="ico" style="background:var(--blue);flex:none">⧉</div><div><b style="margin-top:0">Chrome extension</b><span>Select any job post → right-click → "Practice this job with CallReady". Same app in the side panel.</span></div></div>
+  <div id="end" style="position:absolute;left:0;right:0;top:330px;text-align:center">
+    <div style="display:inline-flex;align-items:center;gap:26px">
+      <svg width="130" height="130" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#002D62"/><path d="M18 30a14 14 0 0 1 28 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="13" y="29" width="9" height="15" rx="4.5" fill="#fff"/><rect x="42" y="29" width="9" height="15" rx="4.5" fill="#fff"/><path d="M46.5 44c0 5-4 8-10 8h-3" fill="none" stroke="#CE1126" stroke-width="4" stroke-linecap="round"/><circle cx="31" cy="52" r="3.5" fill="#CE1126"/></svg>
+      <span style="font-size:130px;font-weight:800;letter-spacing:-.04em">Call<span style="color:var(--red)">Ready</span></span>
+    </div>
+    <div class="sub" style="margin-top:14px;font-size:38px;color:var(--ink);font-weight:800">Practice the interview. Nail the mock call.</div>
+    <div style="margin-top:30px;display:inline-flex;gap:16px">
+      <span class="tag" style="position:static;border-color:var(--red);color:var(--red)">petiht.com/ensayo</span>
+      <span class="tag" style="position:static">Free · Web + Chrome extension</span>
+      <span class="tag" style="position:static">#BuildHybridAI</span>
+    </div>
+  </div>
+</section>
+
+<div id="cap"></div>
+<div id="chapters">
+  <div class="ch"><div class="tr"><i></i></div><span>The problem</span></div>
+  <div class="ch"><div class="tr"><i></i></div><span>Live demo</span></div>
+  <div class="ch"><div class="tr"><i></i></div><span>Hybrid AI + privacy</span></div>
+  <div class="ch"><div class="tr"><i></i></div><span>Built with Firebase</span></div>
+</div>
+<div id="fade"></div>
+<script src="marks.js"></script>
+<script src="timeline.js"></script>
+</body></html>

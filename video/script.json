@@ -1,0 +1,10 @@
+[
+ {"id": "v1_hook", "part": "story", "text": "Every week in Santo Domingo, young people line up for call center jobs. María is one of them. Her English is good. But the interview, and the mock call that comes with it, make her freeze."},
+ {"id": "v2_why", "part": "story", "text": "Practicing with a real person is hard to find. And recording your nervous answers for a cloud chatbot doesn't feel safe. I work in a call center, and I see this every hiring week. So we built CallReady."},
+ {"id": "v3_setup", "part": "demo", "text": "María picks the job: customer service, tech support, sales, or hotel reservations in Punta Cana. She chooses where the AI runs. Then the recruiter, Ms. Reyes, asks real questions, and every answer gets instant checks for length, filler words and empathy."},
+ {"id": "v4_device", "part": "demo", "text": "In Chrome with Gemini Nano, the whole interview runs on María's own laptop. The Hybrid inspector shows every call: the mode we asked for, where it really ran, the time to the first word, and zero bytes sent. No signal? Practice keeps going."},
+ {"id": "v5_call", "part": "demo", "text": "Then Ms. Reyes becomes Linda, a customer whose bill went up forty dollars. Linda pushes back like a real caller, so María learns to stay calm and fix the problem."},
+ {"id": "v6_fallback", "part": "firebase", "text": "On an older laptop without Gemini Nano, the same code asks for prefer on device, and the Firebase AI Logic SDK falls back to Gemini in the cloud, protected by App Check. Nobody is left out."},
+ {"id": "v7_review", "part": "firebase", "text": "For the deep review, CallReady first shows exactly what will be sent, with names and numbers removed on the device. A larger Gemini model scores five call center skills, and every quote is checked, word for word, against her own answers."},
+ {"id": "v8_end", "part": "end", "text": "Firebase AI Logic for hybrid inference, App Check on every cloud call, Remote Config for the models and a kill switch, and a Chrome extension that turns any job post into a practice interview. CallReady. Practice the interview, nail the mock call. Free, at petiht dot com slash ensayo."}
+]

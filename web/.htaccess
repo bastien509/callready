@@ -1,0 +1,21 @@
+# CallReady (petiht.com/ensayo): static web app. Firebase AI Logic handles the AI; there is no backend here.
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), geolocation=(), microphone=(self)"
+  # The Chrome extension's side panel frames app.html, so frames are allowed only from extensions.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://www.gstatic.com; connect-src 'self' data: blob: https://*.googleapis.com https://www.google.com; frame-src https://www.google.com https://recaptcha.google.com; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'self' chrome-extension:"
+  <FilesMatch "\.(js|css|svg|png|jpg|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|zip)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<FilesMatch "\.(md|map|mjs)$">
+  Require all denied
+</FilesMatch>
